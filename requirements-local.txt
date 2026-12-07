@@ -1,0 +1,6 @@
+# Install torch CPU/GPU build first according to the machine, then this file.
+transformers>=5.0.0,<6
+accelerate>=1.2.1
+sentence-transformers>=5.0.0
+safetensors>=0.4.5
+

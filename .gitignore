@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+logs/*.log
+outputs/*
+!outputs/.gitkeep
+models/*
+!models/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# 本地训练产物、简历渲染文件和大体积源码不上传
+training_outputs/
+tmp_resume_render/
+resume_final/
+resume_variants/
+packages/
+vendor/
+*.zip
+

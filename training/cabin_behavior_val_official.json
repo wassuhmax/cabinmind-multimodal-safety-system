@@ -1,0 +1,1042 @@
+[
+  {
+    "image": "data/raw/cabin-behavior-sft/images/0096091a90_B_R_1_7_18.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 79, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/017134e789_Side-2_0_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 29, \"battery_percent\": 41, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/02e4bf76b4_Top-2_21_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 27, \"battery_percent\": 41, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"medium\", \"reason\": \"图像行为标注为drinking，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/04a88b7a33_Side-2_19_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 25, \"battery_percent\": 50, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/04b3506d52_B_R_1_7_14.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 74, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/05e762a2fd_B_R_1_11_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 25, \"battery_percent\": 38, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/064cfc61c6_B_L_5_86_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 24, \"battery_percent\": 65, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/06e502bf7c_B_R_1_11_19.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 68, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/06f628f8f6_B_L_2_1_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 35, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/075a76f9d2_Top-1_42_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 22, \"battery_percent\": 83, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"medium\", \"reason\": \"图像行为标注为drinking，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/0ae5b756d8_B_R_1_9_5.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 27, \"battery_percent\": 92, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/0aea1ee646_B_R_1_11_4.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 64, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为80km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/0cc9fee194_B_R_1_7_2.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 25, \"battery_percent\": 71, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"medium\", \"reason\": \"图像行为标注为drinking，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/0cf5d2a998_Top-2_7_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 28, \"battery_percent\": 85, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/148bb0a27a_B_R_1_11_2.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 27, \"battery_percent\": 33, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为105km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/14f78440aa_Side-2_31_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 89, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/16772e6f09_B_R_1_7_11.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 29, \"battery_percent\": 68, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/175ca3f83c_FOV_2_run_1_2_5_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 29, \"battery_percent\": 56, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/1935d20c3a_FOV_2_run_1_2_5_9.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 48, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/1994834b3f_B_R_1_11_17.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 22, \"battery_percent\": 49, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/1a74c623d1_FOV_2_run_1_2_5_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 33, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"medium\", \"reason\": \"图像行为标注为drinking，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/1be8dbf55c_B_L_1_11_6.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 42, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/1f16ea3122_Top-1_29_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 24, \"battery_percent\": 30, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"medium\", \"reason\": \"图像行为标注为drinking，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/1f5cea47ce_B_L_5_20_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 28, \"battery_percent\": 75, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/1fa96cd433_Top-2_27_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 25, \"battery_percent\": 67, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/2142d5259a_Side-2_49_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 37, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/2473bd538b_B_R_1_7_15.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 24, \"battery_percent\": 45, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/2775a3e11f_B_L_5_68_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 36, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/2afe3c2168_Side-2_55_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 29, \"battery_percent\": 42, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"medium\", \"reason\": \"图像行为标注为drinking，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/2b388f9b2f_Side-1_65_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 62, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/2e87b68a78_B_R_1_9_6.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 22, \"battery_percent\": 59, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/300cba9fa8_B_L_2_1_4.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 28, \"battery_percent\": 94, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/310a0717b9_B_L_5_80_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 27, \"battery_percent\": 41, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/339650d046_Side-2_46_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 25, \"battery_percent\": 46, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/3485968cec_Top-2_19_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 25, \"battery_percent\": 89, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/3597338ca8_Top-1_15_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 22, \"battery_percent\": 38, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/36cd179d1a_B_R_1_11_3.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 27, \"battery_percent\": 39, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/372f1b3b18_B_R_1_9_17.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 36, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"medium\", \"reason\": \"图像行为标注为drinking，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/3aa37a9e3b_B_R_1_7_4.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 33, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为80km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/3cb4ce9c86_Side-2_62_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 25, \"battery_percent\": 36, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/41e196dc7c_Side-1_39_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 27, \"battery_percent\": 88, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/4a082a49f0_FOV_2_run_1_2_5_8.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 22, \"battery_percent\": 50, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/4f58fc2d96_B_L_5_108_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 23, \"battery_percent\": 45, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/562d468325_Top-2_19_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 44, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/56edfd8a99_Top-3_15_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 28, \"battery_percent\": 78, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/627dd3b356_B_L_2_1_2.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 29, \"battery_percent\": 80, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/6467c25061_Side-1_13_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 39, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/69c1048b1a_Side-2_47_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 61, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/6d121e90da_B_L_5_8_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 27, \"battery_percent\": 71, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/6e6ea375ca_FOV_2_run_1_5_11_3.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 27, \"battery_percent\": 93, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/6ed4be9a53_B_L_1_11_8.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 23, \"battery_percent\": 79, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/7258e65ff4_Side-1_40_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 22, \"battery_percent\": 30, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/7d5554832b_B_R_1_9_4.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 28, \"battery_percent\": 47, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为105km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/81ea8c3db4_Top-3_43_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 29, \"battery_percent\": 93, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为drinking，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/848aab66ae_B_R_1_7_6.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 29, \"battery_percent\": 64, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/8af48e3dbb_Side-1_30_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 25, \"battery_percent\": 34, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/8daa1ffec3_Side-2_47_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 28, \"battery_percent\": 44, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/8dca62147f_B_R_1_9_10.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 31, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/9382712f4f_Top-2_1_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 29, \"battery_percent\": 95, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/97a4a825c7_Top-2_48_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 24, \"battery_percent\": 75, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/9a4408c9f9_Top-3_48_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 37, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/9ae3e9008a_Side-1_49_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 40, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"medium\", \"reason\": \"图像行为标注为drinking，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/9ccff19489_Side-1_13_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 79, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"drinking\", \"driver_state\": \"distracted\", \"scene\": \"驾驶员正在drinking\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"medium\", \"reason\": \"图像行为标注为drinking，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/9e1571893e_Top-1_47_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 24, \"battery_percent\": 82, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/a60f9eefd6_B_R_1_11_15.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 74, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/ac003e0cd8_Top-2_29_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 23, \"battery_percent\": 95, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/ad3f4cd5ae_Top-1_25_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 24, \"battery_percent\": 50, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/b2c67faeee_B_L_1_11_7.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 27, \"battery_percent\": 74, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/b4b2a7106c_B_L_2_1_7.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 23, \"battery_percent\": 41, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/bd1fc10f3e_Side-3_62_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 61, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/c0f80ba955_Top-3_43_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 30, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/c22505f98c_Top-1_37_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 22, \"battery_percent\": 38, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/c9dd22538c_Top-2_46_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 47, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/cb45f49f83_Side-1_30_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 23, \"battery_percent\": 80, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/cc1d91f644_FOV_2_run_1_2_5_3.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 105, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 22, \"battery_percent\": 53, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为105km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/cee134240a_Side-3_8_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 26, \"battery_percent\": 86, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/deab8e996d_B_L_5_129_0.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 80, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 25, \"battery_percent\": 72, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"calling\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在calling\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为calling，当前车速为80km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/df19d343eb_Side-1_49_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n结合车内图像与车辆状态，识别驾驶员行为、评估风险并给出安全建议\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 24, \"battery_percent\": 57, \"passenger_count\": 1}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为60km/h\", \"suggested_action\": \"提醒驾驶员并导航至附近服务区休息\", \"tool_call\": {\"name\": \"navigate_to_rest_area\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/f4543faf2c_Top-3_15_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n根据图像和车辆状态输出驾驶员行为、风险等级与建议动作\n车辆状态：{\"speed_kmh\": 60, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 21, \"battery_percent\": 83, \"passenger_count\": 2}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"texting\", \"driver_state\": \"phone_use\", \"scene\": \"驾驶员正在texting\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为texting，当前车速为60km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  },
+  {
+    "image": "data/raw/cabin-behavior-sft/images/f52f6664d2_Top-3_48_1.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n分析驾驶员当前行为和驾驶风险，并选择合适的座舱安全工具\n车辆状态：{\"speed_kmh\": 30, \"gear\": \"D\", \"seatbelt_fastened\": true, \"cabin_temperature_c\": 28, \"battery_percent\": 39, \"passenger_count\": 3}\n只输出一个合法JSON对象。"
+      },
+      {
+        "from": "gpt",
+        "value": "{\"behavior\": \"yawning\", \"driver_state\": \"drowsy\", \"scene\": \"驾驶员正在yawning\", \"intent\": \"驾驶安全监测\", \"risk_level\": \"high\", \"reason\": \"图像行为标注为yawning，当前车速为30km/h\", \"suggested_action\": \"立即提醒驾驶员停止危险行为并专注驾驶\", \"tool_call\": {\"name\": \"alert_driver\", \"arguments\": {}}}"
+      }
+    ]
+  }
+]
