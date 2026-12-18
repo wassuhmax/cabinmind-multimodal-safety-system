@@ -44,6 +44,7 @@ class Settings:
     top_p: float = _as_float("TOP_P", 0.9)
     api_timeout_seconds: int = _as_int("API_TIMEOUT_SECONDS", 180)
     enable_local_fallback: bool = _as_bool("ENABLE_LOCAL_FALLBACK", False)
+    enable_model_reviewer: bool = _as_bool("ENABLE_MODEL_REVIEWER", False)
     max_upload_mb: int = _as_int("MAX_UPLOAD_MB", 10)
     api_url: str = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
     log_level: str = os.getenv("LOG_LEVEL", "INFO")

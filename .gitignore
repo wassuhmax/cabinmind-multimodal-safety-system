@@ -4,6 +4,7 @@ __pycache__/
 .env
 .pytest_cache/
 logs/*.log
+logs/*.jsonl
 outputs/*
 !outputs/.gitkeep
 models/*

@@ -147,14 +147,59 @@ class MockProvider:
         name = str(image_path).lower()
         if "drowsy" in name:
             state = "drowsy"
+            visual_cue = "V1:演示文件名标记为drowsy；这不是视觉模型识别结果"
         elif "normal" in name:
             state = "normal"
+            visual_cue = "V1:演示文件名标记为normal；这不是视觉模型识别结果"
+        elif "phone" in name:
+            state = "phone_use"
+            visual_cue = "V1:演示文件名标记为phone；这不是视觉模型识别结果"
         else:
             state = "unknown"
+            visual_cue = "V1:Mock模式没有真实视觉识别能力，不能从图像确定行为"
+
+        observations_text = prompt.split("[Agent observations]", 1)[-1] if "[Agent observations]" in prompt else ""
+        observations = []
+        for line in observations_text.splitlines():
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(item, dict) and item.get("evidence_id"):
+                observations.append(item)
+        observation_count = len(observations)
+        if observation_count == 0:
+            tool = ToolCall(name="query_driver_alert_history", arguments={"limit": 5})
+            return CabinDecision(
+                driver_state=state, scene="正在核对演示告警历史", intent="收集座舱风险分析证据",
+                risk_level="unknown", reason="先查询当前会话的告警记录", suggested_action="继续收集证据",
+                tool_call=tool, confidence=0.7, evidence=[],
+            ).model_dump_json()
+        if observation_count == 1:
+            tool = ToolCall(name="score_behavior_risk", arguments={"driver_state": state})
+            return CabinDecision(
+                driver_state=state, scene="正在综合车辆状态与历史告警", intent="收集座舱风险分析证据",
+                risk_level="unknown", reason="使用可解释规则计算演示风险分数", suggested_action="继续收集证据",
+                tool_call=tool, confidence=0.7, evidence=[],
+            ).model_dump_json()
+        if observation_count == 2 and state == "drowsy" and vehicle_state.speed_kmh < 60:
+            tool = ToolCall(name="alert_driver", arguments={"level": "medium"})
+            return CabinDecision(
+                driver_state=state, scene="正在生成低速疲劳安全提醒", intent="收集座舱风险分析证据",
+                risk_level="medium", reason="演示风险规则提示疲劳风险", suggested_action="发出疲劳提醒并建议尽快停车休息",
+                tool_call=tool, confidence=0.82, evidence=[],
+            ).model_dump_json()
+        if observation_count == 2:
+            tool = ToolCall(name="search_safety_knowledge", arguments={"query": "驾驶员疲劳或注意力分散时的安全建议", "top_k": 3})
+            return CabinDecision(
+                driver_state=state, scene="正在检索座舱安全规则", intent="收集座舱风险分析证据",
+                risk_level="unknown", reason="需要安全规则支持建议", suggested_action="继续收集证据",
+                tool_call=tool, confidence=0.7, evidence=[],
+            ).model_dump_json()
 
         if state == "drowsy" and vehicle_state.speed_kmh >= 60:
-            risk, tool = "high", ToolCall(name="navigate_to_rest_area", arguments={"max_distance_km": 20})
-            action = "发出疲劳提醒并建议导航至最近服务区"
+            risk, tool = "high", ToolCall()
+            action = "建议在安全位置停车休息；未执行车辆控制动作"
         elif state == "drowsy":
             risk, tool = "medium", ToolCall(name="alert_driver", arguments={"level": "medium"})
             action = "发出疲劳提醒并建议尽快停车休息"
@@ -165,6 +210,22 @@ class MockProvider:
             risk, tool = "unknown", ToolCall()
             action = "图像信息不足，请人工复核"
 
+        # For unknown examples the mock stays explicitly inconclusive.
+        if observation_count >= 3:
+            tool = ToolCall()
+
+        evidence = [visual_cue]
+        for item in observations:
+            tool_name = item.get("tool")
+            if tool_name == "score_behavior_risk" and item.get("status") == "completed":
+                evidence.append(f"{item['evidence_id']}:可解释规则风险评分")
+            elif tool_name == "search_safety_knowledge" and item.get("sources"):
+                evidence.append(f"{item['evidence_id']}:检索到的座舱安全规则")
+            elif tool_name == "query_driver_alert_history" and item.get("count", 0) > 0:
+                evidence.append(f"{item['evidence_id']}:当前会话历史告警")
+            elif tool_name == "get_session_risk_trend" and item.get("events"):
+                evidence.append(f"{item['evidence_id']}:同会话风险趋势")
+
         decision = CabinDecision(
             driver_state=state,
             scene=f"驾驶员状态：{state}",
@@ -173,6 +234,8 @@ class MockProvider:
             reason=f"演示模式依据文件路径提示和车速{vehicle_state.speed_kmh}km/h生成",
             suggested_action=action,
             tool_call=tool,
+            confidence=0.4 if state == "unknown" else 0.82,
+            evidence=evidence if state != "unknown" else [],
         )
         return decision.model_dump_json()
 

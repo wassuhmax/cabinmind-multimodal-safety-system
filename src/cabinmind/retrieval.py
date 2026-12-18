@@ -50,7 +50,14 @@ class KnowledgeRetriever:
             self.vectorizer = TfidfVectorizer(analyzer="char", ngram_range=(2, 4))
             self.doc_vectors = self.vectorizer.fit_transform(self.texts)
 
-    def search(self, query: str, top_k: int | None = None) -> list[KnowledgeSource]:
+    def search(
+        self,
+        query: str,
+        top_k: int | None = None,
+        *,
+        min_score: float = 0.0,
+        diversity_lambda: float = 0.0,
+    ) -> list[KnowledgeSource]:
         k = min(top_k or settings.top_k, len(self.docs))
         if self.mode == "bge":
             query_vector = self.embedding_model.encode([query], normalize_embeddings=True)
@@ -59,7 +66,30 @@ class KnowledgeRetriever:
             query_vector = self.vectorizer.transform([query])
             scores = cosine_similarity(query_vector, self.doc_vectors)[0]
 
-        indices = np.argsort(scores)[::-1][:k]
+        candidates = [int(index) for index in np.argsort(scores)[::-1] if float(scores[index]) >= min_score]
+        if diversity_lambda > 0 and candidates:
+            # MMR balances query relevance and redundancy among selected chunks.
+            lam = max(0.0, min(1.0, diversity_lambda))
+            selected: list[int] = []
+            while candidates and len(selected) < k:
+                best_index = None
+                best_value = float("-inf")
+                for index in candidates:
+                    if selected:
+                        pairwise = cosine_similarity(
+                            self.doc_vectors[index:index + 1], self.doc_vectors[selected]
+                        )[0]
+                        redundancy = float(np.max(pairwise))
+                    else:
+                        redundancy = 0.0
+                    value = lam * float(scores[index]) - (1.0 - lam) * redundancy
+                    if value > best_value:
+                        best_value, best_index = value, index
+                selected.append(best_index)
+                candidates.remove(best_index)
+            indices = selected
+        else:
+            indices = candidates[:k]
         return [
             KnowledgeSource(
                 title=self.docs[i].title,

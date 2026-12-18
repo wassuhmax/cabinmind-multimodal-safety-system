@@ -34,3 +34,9 @@ FastAPI 接收图片和 JSON，Pydantic 校验字段，服务层生成 request_i
 
 先用公开图片和结构化答案导出 SFT JSON，再在云端做 QLoRA。当前使用数据源的官方 train/validation/test 划分；验证集用于选配置，测试集不参与选模。尚未真正完成云端微调前，简历不能写“完成QLoRA微调”。
 
+
+## 8. 多轮 Agent 集成
+
+在原有容错 Provider、置信度拒判和工具安全降级上增加 bounded plan-act-observe 循环：单次任务最多3次工具调用，记录 E# 结果并由独立 `DecisionReviewer` 校验证据引用；可选 `ENABLE_MODEL_REVIEWER=true` 启动多模态复核子 Agent，输出还需经过确定性复核。知识检索增加 MMR 重排，会话记忆只保存结构化风险摘要。需人工确认的模拟动作不自动执行，确认接口使用最新车辆状态复核并设置5分钟有效期。审计日志只保留请求/会话标识、结构化风险、工具状态与汇总指标。
+
+已有40张结果是 Agent 之前的单轮基线。当前 Agent 尚未重新跑 API/本地正式评测，不能沿用基线数字宣称 Agent 性能提升；Mock 只用于流程演示。

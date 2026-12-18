@@ -2,7 +2,7 @@
 
 CabinMind 将座舱图像、用户指令、模拟车辆状态和车辆知识库组合起来，输出可校验的场景判断、风险等级、建议动作与工具调用。项目用于学习和求职演示，不连接真实车辆，也不替代真实驾驶安全系统。
 
-**项目结果（小规模公开合成图像测试集，40张，API模型）**：行为状态准确率 **97.5%**、JSON合法率 **100%**、工具名准确率 **95%**、风险等级 Macro-F1 **0.766**，平均延迟 **7.43秒/张**。这些指标只描述当前测试集上的实验结果，不代表真实道路或量产系统效果；评测细节与错误分析见[评测报告](docs/EVALUATION_REPORT.md)。
+**旧版单轮基线结果（Qwen3-VL-Plus，40张公开合成座舱图）**：行为状态准确率 **97.5%**、JSON合法率 **100%**、工具名准确率 **95%**、风险 Macro-F1 **0.766**，平均延迟 **7.43秒/张**。这不是多轮 Agent 的结果，也不代表真实道路或量产系统效果；评测细节与错误分析见[评测报告](docs/EVALUATION_REPORT.md)。多轮 Agent 专项评测尚未完成。
 
 ## 项目能力
 
@@ -40,9 +40,11 @@ py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -U pip
 pip install -r requirements-core.txt
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 python scripts\smoke_test.py
 ```
+
+已存在 `.env` 时请保留原文件，不要用模板覆盖 API Key 或本地配置。
 
 启动后端：
 
@@ -119,6 +121,8 @@ python scripts\evaluate.py --dataset-file data\processed\cabin_behavior\test.jso
 
 当前完成度与不能夸大的边界见 `docs/PROJECT_STATUS.md`。
 
+简历项目描述与指标边界见 [docs/RESUME_READY.md](docs/RESUME_READY.md)。
+
 真实评测设置与错误分析见 `docs/EVALUATION_REPORT.md`。
 
 LoRA 微调配置、学习率消融、逐指标对照和简历表述见 `docs/SFT_EXPERIMENT_REPORT.md`。
@@ -139,4 +143,20 @@ LoRA 微调配置、学习率消融、逐指标对照和简历表述见 `docs/SF
 $env:PYTHONPATH = "src"
 python scripts/demo_reliability.py
 ```
+
+## 多轮 Agent（代码已实现，Agent 专项评测待完成）
+
+当前 Agent 在原有模型容错、低置信度拒判和工具降级基础上，增加了有预算的“规划—调用工具—读取结果—再判断”循环。工具包含座舱安全知识检索（MMR 多样性重排）、合成告警历史、同会话风险趋势、确定性演示评分和模拟座舱动作。只读工具受参数范围和重复调用限制；需要操作的动作先生成待确认请求，确认时使用最新车辆状态再校验，且请求 5 分钟过期。独立 `DecisionReviewer` 再检查引用格式、引用是否对应成功且有内容的工具结果、风险评分是否严重冲突；它检查引用链，不代替人工判断图片真伪。项目只模拟执行，不连接真实车辆。
+
+会话记忆保存在 `outputs/session_memory.sqlite3`，仅记录结构化风险摘要；结构化审计写入 `logs/agent_audit.jsonl`，不写图片或原始提示词。Agent 的设计、边界和验收思路见 [docs/AGENT_DESIGN.md](docs/AGENT_DESIGN.md)。
+
+可在 `.env` 中设置 `ENABLE_MODEL_REVIEWER=true`，为最终结论再增加一次多模态复核调用；默认关闭以控制调用成本。确定性 `DecisionReviewer` 始终运行。模型复核只能补充检查，最后仍由确定性安全门决定是否接受结论。
+
+```powershell
+python scripts\evaluate.py --dataset-file data\processed\cabin_behavior\test.jsonl --limit 20 --output-name agent_cabin_test
+# 可选：同一批样本加跑单轮基线，API调用数和费用约增加一倍
+python scripts\evaluate.py --dataset-file data\processed\cabin_behavior\test.jsonl --limit 20 --output-name agent_vs_baseline --compare-baseline
+```
+
+该入口会记录 Agent 完成率、平均工具调用数、未被最终证据引用的工具结果比例、无效证据引用数、复核通过率、校验告警率和原有分类指标。多轮 API 评测会比单轮调用消耗更多时间和费用；Mock 根据演示文件名走预设分支，只能检查流程，不能代表视觉识别能力或准确率。Agent 专项评测尚未完成。README 前文的40张测试结果属于 Agent 之前的单轮基线，不能当作 Agent 结果；简历中可以介绍 Agent 的工程能力，但在重新评测前不要给 Agent 写准确率或效果提升数字。
 

@@ -1,0 +1,5 @@
+[
+  {"session_id":"demo_driver_01","timestamp":"demo-01","alert_type":"drowsiness","severity":"medium","note":"synthetic demonstration record"},
+  {"session_id":"demo_driver_01","timestamp":"demo-02","alert_type":"drowsiness","severity":"high","note":"synthetic demonstration record"},
+  {"session_id":"demo_driver_02","timestamp":"demo-01","alert_type":"phone_use","severity":"medium","note":"synthetic demonstration record"}
+]

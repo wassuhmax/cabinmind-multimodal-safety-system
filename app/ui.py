@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import os
+import uuid
 
 import requests
 import streamlit as st
@@ -11,6 +12,8 @@ API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
 st.set_page_config(page_title="CabinMind", page_icon="🚘", layout="wide")
 st.title("🚘 CabinMind 座舱多模态安全 Agent")
 st.caption("图片 + 指令 + 模拟车辆状态 + RAG → 结构化判断与模拟工具调用")
+if "cabinmind_session_id" not in st.session_state:
+    st.session_state.cabinmind_session_id = uuid.uuid4().hex[:16]
 
 #侧边栏
 with st.sidebar:
@@ -24,6 +27,8 @@ with st.sidebar:
         st.success("FastAPI 后端已连接")
         st.write(f"模型模式：`{health['model_mode']}`")
         st.write(f"检索模式：`{health['retriever_mode']}`")
+        reviewer_config = health.get("reviewer", {})
+        st.write(f"多模态复核子 Agent：{'开启' if reviewer_config.get('multimodal_enabled') else '关闭'}")
         if health["model_mode"] == "mock":
             st.warning("当前是工程演示模式，结果不能作为模型成绩。")
         if health["model_mode"] == "api" and not health["api_configured"]:
@@ -65,10 +70,14 @@ if run:
             "passenger_count": passenger_count,
         }
         files = {"image": (image.name, image.getvalue(), image.type or "image/jpeg")}
-        data = {"instruction": instruction, "vehicle_state_json": json.dumps(state, ensure_ascii=False)}
+        data = {
+            "instruction": instruction,
+            "vehicle_state_json": json.dumps(state, ensure_ascii=False),
+            "session_id": st.session_state.cabinmind_session_id,
+        }
         try:#调用fastapi后端接口/v1/analyze
             with st.spinner("正在调用 FastAPI，检索资料并分析图像……"):
-                response = requests.post(f"{API_URL}/v1/analyze", files=files, data=data, timeout=180)
+                response = requests.post(f"{API_URL}/v1/analyze", files=files, data=data, timeout=600)
             response.raise_for_status()
             result = response.json()
             #先拆decisions，之后三栏卡片展示核心指标
@@ -93,6 +102,30 @@ if run:
             st.success(decision["suggested_action"])
             st.subheader("模拟工具调用")
             st.json({"tool_call": decision["tool_call"], "result": result["tool_result"]})
+            st.subheader("Agent 执行记录")
+            st.json({"metrics": result.get("agent_metrics", {}), "trace": result.get("agent_trace", [])})
+            review = result.get("review")
+            if review:
+                if review.get("passed"):
+                    st.success("独立复核通过：证据编号与风险一致性检查已完成")
+                else:
+                    st.warning("独立复核未通过，系统已降级为人工复核")
+                st.json(review)
+            pending = (result.get("tool_result") or {}).get("pending_action")
+            if pending:
+                st.warning(f"待确认模拟动作：{pending['name']}。确认后会再次检查当前车速等状态。")
+                if st.button("确认执行模拟动作", key=f"confirm_{result['request_id']}"):
+                    try:
+                        confirmed = requests.post(
+                            f"{API_URL}/v1/confirm",
+                            json={"request_id": result["request_id"], "current_vehicle_state": state},
+                            timeout=10,
+                        )
+                        confirmed.raise_for_status()
+                        st.success("模拟动作已确认")
+                        st.json(confirmed.json())
+                    except requests.RequestException as exc:
+                        st.error(f"确认失败：{exc}")
             st.subheader("检索依据")
             for source in result["sources"]:
                 with st.expander(f"{source['title']} | score={source['score']:.3f}"):

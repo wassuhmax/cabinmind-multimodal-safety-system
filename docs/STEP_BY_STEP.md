@@ -137,12 +137,25 @@ python scripts\build_error_sheet.py outputs\errors_cabin_behavior_full.jsonl out
 
 `mock` 模式会利用路径提示，只能检查代码，绝不能把其指标当成模型效果。只有真实API或可靠本地模型的固定测试集结果才能写进简历。
 
-## 13. 微调准备
+## 13. QLoRA 训练记录
 
-`training/export_sft.py` 已导出Qwen-VL消息格式数据。由于本机显存不足，QLoRA应放在云端GPU。当前只是完成数据准备，没有声称完成微调。
+Qwen2.5-VL-3B-Instruct 的云端 LoRA 训练与 held-out test 已完成，实验配置、指标和错误分析见 `docs/SFT_EXPERIMENT_REPORT.md`。困难样本第二轮适配器是探索实验，不是正式模型。旧本机轻量 VLM 只用于工程验证，不应与云端训练成绩混写。
 
-## 14. 当前已验证与仍待完成
+## 14. 多轮 CabinMind Agent
 
-已验证：数据下载、去重审计与多视角均衡抽样、BGE检索、Mock与本地轻量VLM、Qwen3-VL-Plus真实API、FastAPI接口、Streamlit、重试恢复、token统计、40张固定测试集评测、单元测试和SFT导出。
+主项目已增加有界工具循环、RAG/MMR、会话风险摘要、动作人工确认、确定性复核器和可选多模态复核子 Agent。Agent 评测入口：
 
-仍待完成：真实道路或主体独立测试，以及可选的云端QLoRA。完成前不能写成已完成成果。
+```powershell
+python scripts\evaluate.py --dataset-file data\processed\cabin_behavior\test.jsonl --limit 20 --output-name agent_cabin_test
+# 同一测试样本额外跑单轮基线；API调用增加，留意费用
+python scripts\evaluate.py --dataset-file data\processed\cabin_behavior\test.jsonl --limit 20 --output-name agent_vs_baseline --compare-baseline
+```
+
+**截至本版本，Agent 专项评测尚未运行，集成后的自动化测试尚未重跑。** 因此此处只记录工程能力，不记录 Agent 的准确率或提升幅度。此前已报告的40张单轮 API 结果及160张 LoRA held-out 结果仍按各自原始模型/配置解释。
+
+## 15. 当前边界
+
+- 公开座舱图像为合成数据，车速等状态为程序生成数据。
+- 车辆动作只由模拟器返回，不连接真实车机。
+- 旧版本测试通过记录不等于多轮 Agent 集成后的测试结果。
+- 真实道路或主体独立的座舱评测仍未完成。
